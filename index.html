@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Breathe</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0e14;
+    font-family:-apple-system,system-ui,sans-serif;-webkit-user-select:none}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 50%,#12233a 0%,#0a0e14 70%)}
+  .wave{position:absolute;border-radius:50%;border:1.5px solid rgba(96,180,255,.5);
+    width:140px;height:140px;animation:ripple 5s ease-out infinite}
+  .wave:nth-child(2){animation-delay:1.66s}
+  .wave:nth-child(3){animation-delay:3.33s}
+  @keyframes ripple{0%{transform:scale(.5);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+  #orb{width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#8fd0ff,#3f8fe6 55%,#1f5fb0);
+    box-shadow:0 0 60px rgba(96,180,255,.6);animation:breathe 5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(.72)}50%{transform:scale(1.15)}}
+  #txt{position:fixed;top:26%;width:100%;text-align:center;color:#dff0ff;
+    font-size:30px;font-weight:300;letter-spacing:3px;transition:opacity .8s}
+  #sub{position:fixed;bottom:16%;width:100%;text-align:center;color:#5f7fa0;
+    font-size:16px;letter-spacing:2px}
+  #count{position:fixed;bottom:9%;width:100%;text-align:center;color:#3f5f80;font-size:15px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+  <div id="orb"></div>
+</div>
+<div id="txt">Breathe in</div>
+<div id="sub">Take a moment before you scroll</div>
+<div id="count">10</div>
+<script>
+  var t=document.getElementById('txt'),c=document.getElementById('count');
+  var phases=['Breathe in','Hold','Breathe out'];var pi=0,half=2500;
+  function cyc(){t.style.opacity=0;setTimeout(function(){t.textContent=phases[pi%2?2:0];t.style.opacity=1;},400);pi++;}
+  t.textContent='Breathe in';setInterval(cyc,2500);
+  var n=10;var iv=setInterval(function(){n--;c.textContent=n>0?n:'';if(n<=0){clearInterval(iv);
+    t.textContent='Ready';t.style.opacity=1;}},1000);
+</script>
+</body>
+</html>
